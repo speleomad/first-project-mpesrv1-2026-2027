@@ -7,12 +7,14 @@ import { SigninComponent } from './signin/signin.component';
 import { NotFoundComponent } from './not-found/not-found.component';
 import { ContactDetailComponent } from './contact-detail/contact-detail.component';
 import { authGuard } from './gurads/auth.guard';
+import { EditContactComponent } from './edit-contact/edit-contact.component';
 
 
 const routes: Routes = [
   {path:"",component:HomeComponent,canActivate:[authGuard]},
   {path:"about", component:AboutComponent,canActivate:[authGuard]},
   {path:"contacts", component:ContactsComponent,canActivate:[authGuard]},
+  {path:"contacts/edit", component:EditContactComponent,canActivate:[authGuard]},
   {path:"contacts/:id", component:ContactDetailComponent,canActivate:[authGuard]},
   {path:"signin", component: SigninComponent},
   {path:"**",component: NotFoundComponent}
