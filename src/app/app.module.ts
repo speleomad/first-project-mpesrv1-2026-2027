@@ -14,6 +14,8 @@ import { SigninComponent } from './signin/signin.component';
 import { NotFoundComponent } from './not-found/not-found.component';
 import { ContactDetailComponent } from './contact-detail/contact-detail.component';
 import { EditContactComponent } from './edit-contact/edit-contact.component';
+import { HttpClientModule } from '@angular/common/http';
+import { BaseURL } from './shared/baseUrl';
 
 
 
@@ -34,9 +36,10 @@ import { EditContactComponent } from './edit-contact/edit-contact.component';
   imports: [
     BrowserModule,
     AppRoutingModule,
-    FormsModule
+    FormsModule,
+    HttpClientModule
   ],
-  providers: [],
+   providers: [{provide:"BaseURL", useValue:BaseURL}],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

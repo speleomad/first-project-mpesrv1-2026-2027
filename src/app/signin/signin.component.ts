@@ -10,14 +10,17 @@ export class SigninComponent implements OnInit {
   isAuth!:boolean;
   constructor(private authService:AuthService){}
   ngOnInit(): void {
-   this.isAuth=this.authService.isAuthenticated();
+ // this.isAuth=this.authService.isAuthenticated();
+    this.authService.authSubject.subscribe({
+      next: (isAuth:boolean)=>{this.isAuth=isAuth}
+    })
   }
   onSignIn(){
     this.authService.signin();
-     this.isAuth=this.authService.isAuthenticated();
+    // this.isAuth=this.authService.isAuthenticated();
   }
    onSignOut(){
     this.authService.signout();
-     this.isAuth=this.authService.isAuthenticated();
+    // this.isAuth=this.authService.isAuthenticated();
   }
 }

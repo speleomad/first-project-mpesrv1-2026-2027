@@ -8,11 +8,20 @@ import { AuthService } from './services/auth.service';
 })
 export class AppComponent implements OnInit {
   title = 'first project';
-  isAuth!:boolean;
-  constructor(private authService:AuthService){}
+  isAuth!: boolean;
+  constructor(private authService: AuthService) { }
   ngOnInit(): void {
-    //this.isAuth=this.authService.isAuthenticated();
-    this.isAuth=true;
+   // this.isAuth=this.authService.isAuthenticated();
+    this.authService.authSubject.subscribe({
+      next: (isAuthenticated: boolean) => {
+        this.isAuth = isAuthenticated;
+      },
+      error: (error: any) => {
+        console.error('Error:', error);
+      }
+    }
+    );
+    //this.isAuth=true;
   }
 
 }
